@@ -1,0 +1,14 @@
+[project]
+name = "EmailMasterAgent"
+version = "1.0.0"
+
+dependencies = [
+    "uipath",
+    "uipath-langchain",
+    "langgraph",
+    "langchain-openai",
+    "pydantic",
+    "httpx"
+]
+
+requires-python = ">=3.11"

@@ -1,0 +1,123 @@
+{
+    "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+    "$id": "entry-points.json",
+    "entryPoints": [
+        {
+            "filePath": "main.py",
+            "uniqueId": "dd6b5e6a-fa02-4220-b78e-e99c2f112e34",
+            "type": "agent",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "email_payload": {
+                        "type": "object",
+                        "description": "The incoming email data to process.",
+                        "properties": {
+                            "subject": { "type": "string" },
+                            "body": { "type": "string" },
+                            "sender": { "type": "string" },
+                            "received_at": { "type": "string" },
+                            "attachment_names": { "type": "array", "items": { "type": "string" } },
+                            "message_id": { "type": "string" }
+                        },
+                        "required": ["subject", "body", "sender", "message_id"]
+                    },
+                    "confidence_threshold": {
+                        "type": "number",
+                        "description": "Threshold for auto-acknowledgment.",
+                        "default": 0.8
+                    }
+                },
+                "required": ["email_payload"]
+            },
+            "output": {
+                "type": "object",
+                "properties": {
+                    "intent": { "type": "string" },
+                    "acord_type": { "type": "string" },
+                    "extraction": { "type": "object" },
+                    "ack_email": { "type": "string" },
+                    "audit": { "type": "array" }
+                }
+            },
+            "graph": {
+                "nodes": [
+                    {
+                        "id": "__start__",
+                        "name": "__start__",
+                        "type": "__start__",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "fetch_data_fabric",
+                        "name": "fetch_data_fabric",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "intent_classification",
+                        "name": "intent_classification",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "master_router",
+                        "name": "master_router",
+                        "type": "router",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "generate_ack",
+                        "name": "generate_ack",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "classify_acord",
+                        "name": "classify_acord",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "extraction",
+                        "name": "extraction",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "postprocess",
+                        "name": "postprocess",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "__end__",
+                        "name": "__end__",
+                        "type": "__end__",
+                        "subgraph": null,
+                        "metadata": {}
+                    }
+                ],
+                "edges": [
+                    { "source": "__start__", "target": "fetch_data_fabric", "label": null },
+                    { "source": "fetch_data_fabric", "target": "intent_classification", "label": null },
+                    { "source": "intent_classification", "target": "master_router", "label": null },
+                    { "source": "master_router", "target": "generate_ack", "label": "generate_ack" },
+                    { "source": "master_router", "target": "classify_acord", "label": "classify_acord" },
+                    { "source": "generate_ack", "target": "postprocess", "label": null },
+                    { "source": "classify_acord", "target": "extraction", "label": null },
+                    { "source": "extraction", "target": "postprocess", "label": null },
+                    { "source": "postprocess", "target": "__end__", "label": null }
+                ]
+            }
+        }
+    ]
+}
